@@ -67,10 +67,10 @@ Run `python -m app.ml` to print category F1, forecast MAE and anomaly precision.
 ## Run locally
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/pesa-track.git
-cd pesa-track
+git clone https://github.com/RiteshRaghav04/Expense-Tracker.git
+cd Expense-Tracker
 python -m venv venv
-venv\Scripts\activate          # macOS/Linux: source venv/bin/activate
+venv\Scripts\activate
 python -m pip install -r requirements.txt
 python -m uvicorn app.main:app --reload
 ```

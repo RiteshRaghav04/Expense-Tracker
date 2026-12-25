@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PaisaTrack</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="/static/app.js" defer></script>
+</head><body>
+<section id="home">
+  <h1>Know where every rupee goes</h1>
+  <p>Track income, spending and subscriptions in one place.</p>
+  <button id="start">Start</button>
+</section>
+<div id="app" hidden>
+<header><b>PaisaTrack</b>
+  <nav><button data-tab="overview" class="on">Overview</button><button data-tab="subs">Subscriptions</button><button data-tab="emi">EMIs</button><button data-tab="save">Savings</button><button data-tab="entries">Transactions</button><button data-tab="limits">Budgets</button></nav>
+  <input type="month" id="month" aria-label="Month">
+</header>
+<main>
+  <p id="msg" role="status"></p>
+  <section id="overview">
+    <div class="grid">
+      <article><h2>Income (Cr)</h2><div class="ring"><canvas id="cr"></canvas><b id="crv"></b></div><small>This month, by source</small></article>
+      <article><h2>Expense (Dr)</h2><div class="ring"><canvas id="dr"></canvas><b id="drv"></b></div><small>This month, by category</small></article>
+      <article class="hero"><h2>Available balance</h2><div class="ring"><canvas id="bal"></canvas><b id="balv"></b></div><small>Money you have left to use</small></article>
+      <article><h2>Saved and invested</h2><div class="ring"><canvas id="sv"></canvas><b id="svv"></b></div><small>Your total savings</small></article>
+    </div>
+    <article><p>Next month’s planned spending: <b id="next"></b></p><p id="fixed"></p><p><small id="trend"></small></p><p id="alerts"></p></article>
+    <article><h2>Month by month</h2><canvas id="bars" height="90"></canvas></article>
+  </section>
+  <section id="subs" hidden>
+    <article><h2>Add subscription</h2><form id="plan">
+      <input name="name" placeholder="Name, e.g. Netflix" maxlength="80" required>
+      <input name="amount" type="number" min="0.01" step="0.01" placeholder="Amount (₹)" required>
+      <select name="cycle"><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select>
+      <label>Next charge <input name="next_due" type="date" required></label>
+      <button class="primary">Add subscription</button></form>
+      <small>On the charge date, the amount is deducted the next time you open the app.</small></article>
+    <article><h2>Active subscriptions</h2><p>Cost per month: <b id="subtotal"></b></p><table id="plans"></table></article>
+  </section>
+  <section id="emi" hidden>
+    <article><h2>Add EMI</h2><form id="loan">
+      <input name="name" placeholder="Name, e.g. Phone EMI" maxlength="80" required>
+      <input name="amount" type="number" min="0.01" step="0.01" placeholder="Monthly EMI (₹)" required>
+      <label>Next deduction <input name="next_due" type="date" required></label>
+      <input name="months_left" type="number" min="1" max="600" placeholder="Months left" required>
+      <button class="primary">Add EMI</button></form></article>
+    <article><h2>EMI deduction dates</h2><table id="emis"></table></article>
+  </section>
+  <section id="save" hidden>
+    <article><h2>Add saving or investment</h2><form id="invest">
+      <select name="kind"><option>SIP</option><option>FD</option><option>Stocks</option><option>Mutual funds</option><option>Other</option></select>
+      <input name="name" placeholder="Name, e.g. Index fund" maxlength="80" required>
+      <input name="amount" type="number" min="0.01" step="0.01" placeholder="Amount (₹)" required>
+      <input name="date" type="date" required><button class="primary">Add saving</button></form>
+      <small>Amounts here come out of your available balance but are not counted as expense.</small></article>
+    <article><h2>Your savings</h2><table id="saved"></table></article>
+  </section>
+  <section id="entries" hidden>
+    <article><h2>Add entry</h2><form id="add">
+      <select name="kind"><option value="expense">Expense</option><option value="income">Income</option></select>
+      <input type="date" name="date" required>
+      <input name="description" placeholder="Description, e.g. Salary" maxlength="200" required>
+      <input type="number" name="amount" placeholder="Amount (₹)" min="0.01" step="0.01" required>
+      <select name="category" class="cats"><option value="">Auto category</option></select>
+      <select name="mode" aria-label="Payment mode"><option>Online</option><option>Cash</option></select>
+      <button class="primary">Add entry</button></form>
+      <p><label>Import CSV <input type="file" id="file" accept=".csv"></label></p></article>
+    <article><h2>Download expense statement</h2><form id="stmt" action="/api/statement" target="_blank">
+      <label>From <input type="date" name="start" required></label><label>To <input type="date" name="end" required></label>
+      <button class="primary">View or save PDF</button><button formaction="/api/export">Download CSV (all entries)</button></form></article>
+    <article><h2>Entries this month</h2><table id="list"></table></article>
+  </section>
+  <section id="limits" hidden>
+    <article><h2>Monthly budgets</h2><form id="budget"><select name="category" class="cats"></select>
+      <input type="number" name="amount" placeholder="Limit (₹)" min="1" required><button class="primary">Set budget</button></form>
+      <table id="budgets"></table></article>
+  </section>
+</main></div>
+</body></html>

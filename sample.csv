@@ -1,0 +1,17 @@
+date,description,amount,type,category
+2026-09-01,salary,30000,income,
+2026-09-03,house rent,7000,expense,Bills
+2026-09-10,grocery store,4200,expense,Food
+2026-09-18,uber ride,900,expense,Travel
+2026-10-01,salary,30000,income,
+2026-10-03,house rent,7000,expense,Bills
+2026-10-11,grocery store,4600,expense,Food
+2026-10-22,amazon order,2500,expense,Shopping
+2026-11-01,salary,30000,income,
+2026-11-03,house rent,7000,expense,Bills
+2026-11-09,zomato dinner,5100,expense,Food
+2026-11-20,metro recharge,1200,expense,Travel
+2026-12-01,salary,30000,income,
+2026-12-03,house rent,7000,expense,Bills
+2026-12-12,swiggy order,650,expense,
+2026-12-20,new shoes,3200,expense,
